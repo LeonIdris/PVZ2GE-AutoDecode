@@ -1,29 +1,41 @@
-# PVZ2GE 植物解码助手
+# 植物解码助手
 
-[English](docs/English.md) · [Español](docs/Espanol.md)
+[English](https://github.com/LeonIdris/PVZ2GE-AutoDecode/blob/main/docs/English.md) · [Español](https://github.com/LeonIdris/PVZ2GE-AutoDecode/blob/main/docs/Espanol.md)
 
-给《植物大战僵尸 2：Gardendless》街机里的「植物解码」加了两个按钮。想看它一轮轮猜，就点 **自动推理**。只想拿今天的钻石，就点 **直接破解**。
+为《植物大战僵尸 2：Gardendless》街机模式中的「植物解码」添加自动推理和直接破解功能。
 
-[下载 AutoDecode-1.5.1.zip](https://github.com/LeonIdris/PVZ2GE-AutoDecode/releases/download/v1.5.1/AutoDecode-1.5.1.zip) · [版本记录](https://github.com/LeonIdris/PVZ2GE-AutoDecode/releases)
+## 功能
 
-## 怎么装
+### 自动推理
 
-1. 在游戏里按 F9，打开 GP-Next 的「模组」页。
-2. 点「导入 ZIP」，选上面下载的压缩包，不用解压。已有旧版可以直接更新。
-3. 确认信任脚本后启用模组，并开启 JS Modding。若提示重启，按提示操作。
+根据每轮猜测的反馈推断正确答案，自动完成后续操作。
 
-进入「植物解码」，等开场动画结束，两个按钮就会出现在画面上方。不点按钮可以照常玩。
+可以在任意一轮开始或停止推理，也可以先自行猜测几轮，再交给助手完成。
 
-## 两种玩法
+### 直接破解
 
-**自动推理**只看可用植物和每轮反馈。可以自己先猜几轮再交给它，已猜对的位置会保留。点「停止推理」可以接着自己玩，已经提交的这一轮仍会结算。
+直接读取本局答案并提交。
 
-**直接破解**会读取本局答案并提交一次。开局用就是一步通关。中途再点，前面用掉的步数也算数。每日奖励次数照旧。
+在游戏开始时使用即可一步通关。中途使用仍会保留此前消耗的步数，每日奖励次数不变。
 
-## 为什么有时会猜一个已经排除的答案？
+## 下载与安装
 
-比如两个位置都还没确定，试一组不可能全对的组合，有时反而能从「位置错误」和「部分正确」这两种提示里同时确定两个位置。推理时会比较这些试探和直接猜答案的预期钻石收益。候选太多时会抽样，所以不保证每局最优。
+[下载最新版本](https://github.com/LeonIdris/PVZ2GE-AutoDecode/releases/latest)
 
-按 PC 版 0.16.31 开发。按钮支持简体中文、英语和西班牙语。遇到问题请在 [Issues](https://github.com/LeonIdris/PVZ2GE-AutoDecode/issues) 留下游戏版本、基础植物数、密码槽数和出错时的截图。
+按 F9 打开 GP-Next，开启 JS Modding，在模组管理中导入 ZIP 文件并启用。
 
-源码在 [mod](mod) 目录。用 Node.js 在仓库根目录运行 `node tests/solve.mjs` 可以模拟答题和切换语言。
+进入植物解码，等待开场动画结束后即可使用。
+
+## 推理原理
+
+助手会根据已知反馈排除不可能的答案，并比较不同猜测组合的预期钻石收益。
+
+在某些情况下，尝试一个已被排除的组合能够获得更多有效信息，从而减少后续猜测次数。
+
+候选组合较多时采用抽样计算，不保证每局都能得到最优解。
+
+## 语言支持
+
+- 简体中文
+- English
+- Español
