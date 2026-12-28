@@ -2,7 +2,7 @@
 
 [中文](../README.md) · [English](English.md)
 
-[Descargar AutoDecode-1.5.1.zip](https://github.com/LeonIdris/PVZ2GE-AutoDecode/releases/download/v1.5.1/AutoDecode-1.5.1.zip)
+[Descargar AutoDecode-1.5.2.zip](https://github.com/LeonIdris/PVZ2GE-AutoDecode/releases/download/v1.5.2/AutoDecode-1.5.2.zip)
 
 Este mod añade dos botones al minijuego de descifrado de plantas de la sala recreativa de PvZ2 Gardendless.
 

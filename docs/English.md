@@ -2,7 +2,7 @@
 
 [中文](../README.md) · [Español](Espanol.md)
 
-[Download AutoDecode-1.5.1.zip](https://github.com/LeonIdris/PVZ2GE-AutoDecode/releases/download/v1.5.1/AutoDecode-1.5.1.zip)
+[Download AutoDecode-1.5.2.zip](https://github.com/LeonIdris/PVZ2GE-AutoDecode/releases/download/v1.5.2/AutoDecode-1.5.2.zip)
 
 This mod adds two buttons to Plant Decoding in the PvZ2 Gardendless arcade.
 

@@ -48,6 +48,45 @@ setup({
   unsafe: { hooks: { wrapMethod: (h) => (hooks[h.methodName] = h.handler) } },
 });
 
+// A failed second mount must not leave an orphan or block future updates.
+{
+  const g = {
+    node: { activeInHierarchy: true },
+    confirmButton: { node: Object.assign(new Node(), { parent: new Node() }) },
+    confirmLabel: { color: {} },
+    door: { active: false },
+  };
+  const tick = () => hooks.specialArcadeUpdate({ thisArg: g, callNext() {} });
+  const live = () => nodes.filter((n) => n.isValid);
+  const original = Node.prototype.addComponent;
+  const log = console.error;
+  const failure = new Error("simulated mount failure");
+  let reported;
+  try {
+    console.error = (_, err) => { reported = err; };
+    Node.prototype.addComponent = function (key) {
+      if (key === "cc.Graphics" && nodes.length === 2) throw failure;
+      return original.call(this, key);
+    };
+    tick();
+  } finally {
+    Node.prototype.addComponent = original;
+    console.error = log;
+  }
+  assert.equal(reported, failure);
+  assert.equal(live().length, 0);
+  for (let i = 0; i < 20; i++) tick();
+  assert.equal(live().length, 2);
+  live()[0].destroy();
+  tick();
+  assert.equal(live().length, 2);
+  assert.ok(live().every((n) => n.active && typeof n.click === "function"));
+  hooks.specialArcadeOnDestroy({ thisArg: g, callNext() {} });
+  assert.equal(live().length, 0);
+  nodes = [];
+  labels = [];
+}
+
 for (const [base, size, count] of [
   [3, 3, 20],
   [5, 4, 40],

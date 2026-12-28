@@ -355,10 +355,15 @@ export function setup(ctx) {
       report(e);
     }
   }
+  function clearUI(s) {
+    for (const n of s.nodes) if (n.isValid) n.destroy();
+    s.nodes = [];
+    s.label = s.direct = s.language = null;
+  }
   function destroy(g) {
     const s = buttons.get(g);
     buttons.delete(g);
-    for (const n of s?.nodes || []) if (n.isValid) n.destroy();
+    if (s) clearUI(s);
   }
   function mount(g, state, direct) {
     const Node = g.confirmButton.node.constructor;
@@ -366,6 +371,8 @@ export function setup(ctx) {
     while (root.parent && !root.getComponent("cc.Canvas")) root = root.parent;
     if (!root.getComponent("cc.Canvas")) root = g.node;
     const area = root.getComponent("cc.UITransform");
+    if (!area || !(area.width > 0 && area.height > 0))
+      throw Error("Canvas not ready");
     const button = new Node("AutoDecodeButton");
     state.nodes.push(button);
     button.layer = root.layer;
@@ -425,15 +432,39 @@ export function setup(ctx) {
     });
   }
   after("specialArcadeUpdate", (g) => {
-    if (!buttons.has(g)) {
+    let s = buttons.get(g);
+    if (!s) {
       languages.set(g, ctx.localization);
-      const s = { nodes: [] };
+      s = { nodes: [], retry: 0 };
       buttons.set(g, s);
-      mount(g, s, true);
-      mount(g, s, false);
     }
-    const s = buttons.get(g);
-    if (s.label) update(g, s);
+    if (
+      s.nodes.length !== 2 ||
+      s.nodes.some((n) => !n.isValid || !n.parent) ||
+      !s.label || !s.direct ||
+      s.label.isValid === false || s.direct.isValid === false
+    ) {
+      if (s.retry > 0) {
+        s.retry--;
+        return;
+      }
+      clearUI(s);
+      if (!g.confirmButton?.node?.parent || !g.confirmLabel?.color) return;
+      try {
+        mount(g, s, true);
+        mount(g, s, false);
+        s.warned = false;
+      } catch (err) {
+        clearUI(s);
+        s.retry = 12;
+        if (!s.warned) {
+          report(err);
+          s.warned = true;
+        }
+        return;
+      }
+    }
+    update(g, s);
   });
   after("specialArcadeOnDestroy", destroy);
 }
